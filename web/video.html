@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Subtitle Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: url('speech2.png') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .centered-box {
+      background-color: rgba(106, 90, 205, 0.6);
+      border-radius: 20px;
+      padding: 40px;
+      width: 45%;
+      max-width: 550px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-left: 10%;
+      box-shadow: 0 0 25px rgba(106, 90, 205, 0.8);
+      animation: glow 2s infinite ease-in-out;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 15px rgba(106, 90, 205, 0.6); }
+      50% { box-shadow: 0 0 30px rgba(106, 90, 205, 0.9); }
+      100% { box-shadow: 0 0 15px rgba(106, 90, 205, 0.6); }
+    }
+
+    input[type="file"] {
+      background-color: white;
+      color: black;
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .glow-button {
+      background-color: #4a3ba8;
+      color: white;
+      padding: 12px 30px;
+      font-size: 16px;
+      margin-top: 15px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      font-weight: bold;
+      box-shadow: 0 0 10px #6457d6, 0 0 20px #6457d6, 0 0 30px #6457d6;
+    }
+
+    .glow-button:hover {
+      box-shadow: 0 0 15px #7b6ee9, 0 0 25px #7b6ee9, 0 0 40px #7b6ee9;
+      transform: scale(1.05);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "🎬";
+      display: inline-block;
+      animation: video-pulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes video-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="centered-box">
+      <h2>Generate text from Video</h2>
+      <form action="VideoSubtitleServlet" method="post" enctype="multipart/form-data">
+        <label>Select a video file (.mp4):</label><br><br>
+        <input type="file" name="video" accept=".mp4" required><br><br>
+        <input type="submit" class="glow-button" value="Upload and Generate Subtitles">
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# NetBeans build folders
+build/
+dist/
+nbproject/private/
+nbproject/*-private.xml
+
+# Java compiled classes
+*.class
+
+# Large libraries
+*.jar
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Vosk models
+model/
+vosk-model*/
+*.bin
+
+# Logs
+*.log
+
+# FFmpeg extracted files
+ffmpeg/
+
+# Temporary files
+*.tmp

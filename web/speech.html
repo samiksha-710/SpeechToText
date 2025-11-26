@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Speech to Text Converter</title>
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('speech2.png') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .container {
+    display: flex;
+    height: 100vh;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .centered-box {
+    background-color: rgba(106, 90, 205, 0.6);
+    border-radius: 20px;
+    padding: 40px;
+    width: 45%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 10%;
+    box-shadow: 0 0 25px rgba(106, 90, 205, 0.8);
+    animation: glow 2s infinite ease-in-out;
+    z-index: 2;
+  }
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 15px rgba(106, 90, 205, 0.6); }
+    50% { box-shadow: 0 0 30px rgba(106, 90, 205, 0.9); }
+    100% { box-shadow: 0 0 15px rgba(106, 90, 205, 0.6); }
+  }
+
+  select, button {
+    background-color: #4a3ba8;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  button:hover {
+    background-color: #6457d6;
+    transform: scale(1.05);
+  }
+
+  #resultText {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    width: 100%;
+    text-align: center;
+    word-wrap: break-word;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2::before {
+    content: "🎤";
+    display: inline-block;
+    animation: mic-pulse 1.5s infinite ease-in-out;
+  }
+
+  @keyframes mic-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  .flower {
+    position: absolute;
+    font-size: 24px;
+    animation: fall linear;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0% {
+      top: -50px;
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+    100% {
+      top: 100vh;
+      opacity: 0.8;
+      transform: rotate(360deg);
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="centered-box">
+      <h2>Live Speech to Text</h2>
+      <select id="language">
+        <option value="en-US">English</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="cn">Chinese</option>
+        <option value="gu">Gujarati</option>
+        <option value="te">Telugu</option>
+      </select>
+      <button onclick="startRecognition()">Speak</button>
+      <button onclick="stopRecognition()">Stop</button>
+      <div id="resultText">Live text will appear here...</div>
+    </div>
+  </div>
+
+  <script>
+    let recognition;
+
+    function startRecognition() {
+      const lang = document.getElementById("language").value;
+      recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = lang;
+      recognition.continuous = true;
+
+      recognition.onresult = function(event) {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById("resultText").innerText = transcript;
+
+        // Trigger flower rain
+        flowerRain();
+      };
+
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error:", event.error);
+      };
+
+      recognition.onend = function() {
+        console.log("Speech recognition ended.");
+      };
+
+      recognition.start();
+    }
+
+    function stopRecognition() {
+      if (recognition) recognition.stop();
+    }
+
+    function flowerRain() {
+      for (let i = 0; i < 20; i++) {
+        const flower = document.createElement("div");
+        flower.className = "flower";
+        flower.innerText = "🌸";
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        flower.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(flower);
+
+        setTimeout(() => {
+          flower.remove();
+        }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>

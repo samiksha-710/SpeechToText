@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real Time Speech to Text</title>
+  <link rel="stylesheet" href="style.css">
+  <style>  
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url('speech.png'); /* Replace with your actual image path */
+      background-size: 200%;
+      background-position: left center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 80px;
+      box-sizing: border-box;
+    }
+
+    .title-container {
+      flex: 1;
+    }
+
+    .title-container h1 {
+      font-size: 55px;
+      color: #4a3ba8;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 6px rgba(74, 59, 168, 0.5);
+      margin: 5px;
+      
+    }
+
+    .mic-container {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      position: relative;
+    }
+
+    .mic-icon {
+      width: 400px;
+      height: 400px;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        filter: drop-shadow(0 0 15px rgba(255, 0, 255, 0.6));
+      }
+      to {
+        filter: drop-shadow(0 0 25px rgba(255, 0, 255, 1));
+      }
+    }
+
+    .buttons {
+      position: absolute;
+      bottom: -60px;
+      left: 5%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+      
+    }
+
+    .action-btn {
+      padding: 12px 28px;
+      font-size: 30px;
+      color: white;
+      background-color: #4a3ba8;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(74, 59, 168, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(74, 59, 168, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title-container">
+      <h1>REAL TIME</h1>
+      <h1>SPEECH TO TEXT</h1>
+      <h1>MODEL</h1>
+    </div>
+
+    <div class="mic-container">
+      <img src="enable.png" alt="Microphone" class="mic-icon">
+      <div class="buttons">
+          <a href="speech.html">
+        <button class="action-btn">Speak</button>
+        
+        <a href="audio.html">
+        <button class="action-btn">Audio</button>
+        
+        <a href="video.html">
+        <button class="action-btn">Video</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
